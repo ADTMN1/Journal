@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logoSrc } from "@/lib/assets";
 
@@ -29,9 +30,9 @@ export default function Navbar() {
 
   return (
     <>
-      <a className="logo" href="/" aria-label="The Process">
+      <Link className="logo" href="/" aria-label="The Process">
         <img alt="The Process" src={logoSrc} />
-      </a>
+      </Link>
 
       <button
         className="burger"
@@ -49,7 +50,7 @@ export default function Navbar() {
         {links.map((l, i) => {
           const on = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
           return (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               className={on ? "on" : undefined}
@@ -58,14 +59,18 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
             >
               {l.label}
-            </a>
+            </Link>
           );
         })}
       </nav>
 
-      <a className="btn cta" href="/contact" onClick={() => setOpen(false)}>
+      <Link
+        className="btn cta"
+        href="/sign-in?redirectTo=/dashboard"
+        onClick={() => setOpen(false)}
+      >
         Get Started {arrow}
-      </a>
+      </Link>
     </>
   );
 }
