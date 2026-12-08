@@ -232,4 +232,4 @@ messages are logged server-side and never returned to clients.
   is computed by the backend on save.
 - Run `npm run test` in both workspaces to execute the domain logic tests.
 - The middleware at `Frontend/middleware.ts` handles session refresh and
-  route protection; it passes `/api/*` through to the backend proxy.
+  route protection; it passes `/api/*` through to the backend proxy.# leo3
