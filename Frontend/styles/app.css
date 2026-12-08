@@ -1,5 +1,5 @@
 /*
- * THE PROCESS — application design system.
+ * PRIMEALFATRADE — application design system.
  *
  * Scoped tokens and components for the authenticated app, auth pages and
  * dashboard. Kept separate from app/globals.css so the marketing pages keep
@@ -991,4 +991,309 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* === Market overview page (analytics) === */
+.tp-market-page {
+  background: #F3F5F7;
+  color: #111827;
+  font-family: var(--font-inter), Inter, system-ui, "Helvetica Neue", Arial,
+    sans-serif;
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tp-market-header {
+  background: #FFFFFF;
+  border: 1px solid #ECEEF2;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tp-market-header__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tp-market-header__title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.tp-market-header__subtitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: #111827;
+  margin: 0;
+}
+
+.tp-section {
+  margin-bottom: 24px;
+}
+
+.tp-section__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.01em;
+}
+
+.tp-movers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tp-mover__group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tp-mover__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tp-mover__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tp-mover__item--cap {
+  gap: 10px;
+}
+
+.tp-mover__ticker {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.tp-mover__name {
+  font-size: 13px;
+  color: #6B7280;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+.tp-mover__price {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.tp-mover__change {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+
+.tp-mover__change.tp-up {
+  color: #0D9488;
+}
+
+.tp-assets__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.tp-assets__tabs {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tp-asset-tab {
+  border: 1px solid #ECEEF2;
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6B7280;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tp-asset-tab.is-active {
+  background: #0D9488;
+  border-color: #0D9488;
+  color: #fff;
+  font-weight: 600;
+}
+
+.tp-asset-tab:hover:not(.is-active) {
+  background: rgba(17, 24, 39, 0.04);
+}
+
+.tp-assets__search {
+  flex: 1;
+  min-width: 220px;
+}
+
+.tp-assets__search input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ECEEF2;
+  border-radius: 8px;
+  background: #FFFFFF;
+  font-size: 13px;
+  color: #111827;
+  font-family: inherit;
+}
+
+.tp-assets__search input::placeholder {
+  color: #9CA3AF;
+}
+
+.tp-assets__search input:focus {
+  outline: none;
+  border-color: #0D9488;
+}
+
+.tp-assets__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #ECEEF2;
+}
+
+.tp-assets__table th {
+  text-align: left;
+  font-weight: 600;
+  color: #6B7280;
+  padding: 12px 16px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #F9FAFB;
+  border-bottom: 1px solid #ECEEF2;
+}
+
+.tp-assets__table td {
+  padding: 12px 16px;
+  color: #111827;
+  border-bottom: 1px solid #ECEEF2;
+}
+
+.tp-assets__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tp-assets__table tbody tr:hover {
+  background: rgba(17, 24, 39, 0.02);
+}
+
+.tp-td--asset {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tp-td--price {
+  font-weight: 600;
+  color: #111827;
+}
+
+.tp-td--change {
+  font-weight: 600;
+}
+
+.tp-td--change.tp-up {
+  color: #0D9488;
+}
+
+.tp-td--chart {
+  width: 96px;
+}
+
+.tp-sparkline {
+  width: 72px;
+  height: 20px;
+  background: linear-gradient(90deg, #0D9488 0%, #0D9488 45%, transparent 45%, transparent 100%);
+  border-radius: 4px;
+  opacity: 0.55;
+}
+
+.tp-td--vol,
+.tp-td--cap {
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-assets__pagination {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.tp-page-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #ECEEF2;
+  background: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6B7280;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tp-page-btn.is-active {
+  background: #0D9488;
+  border-color: #0D9488;
+  color: #fff;
+}
+
+.tp-page-btn:hover:not(.is-active) {
+  background: rgba(17, 24, 39, 0.04);
+}
+
+.tp-up {
+  color: #0D9488;
+}
+
+.tp-down {
+  color: #DC2626;
 }

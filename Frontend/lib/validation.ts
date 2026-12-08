@@ -102,6 +102,19 @@ export function hasErrors(errors: Record<string, string | undefined>): boolean {
   return Object.values(errors).some(Boolean);
 }
 
+export function safeRedirectPath(
+  target: string | null,
+  allowedPrefixes: string[],
+  fallback = "/dashboard",
+): string {
+  if (!target || !target.startsWith("/") || target.startsWith("//") || target.includes("\\")) {
+    return fallback;
+  }
+  return allowedPrefixes.some((prefix) => target === prefix || target.startsWith(`${prefix}/`))
+    ? target
+    : fallback;
+}
+
 /** Extract a human-readable message from unknown thrown values. */
 export function toErrorMessage(error: unknown): string {
   if (typeof error === "string") return error;

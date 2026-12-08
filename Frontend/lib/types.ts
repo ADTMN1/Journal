@@ -1,5 +1,5 @@
 /**
- * Shared domain and contract types for THE PROCESS.
+ * Shared domain and contract types for PRIMEALFATRADE.
  *
  * These are framework-agnostic and safe to import from both the browser and
  * server code. They intentionally avoid leaking database internals: monetary

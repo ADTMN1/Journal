@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "@/lib/auth";
-import { validateSignIn, hasErrors, type FieldErrors } from "@/lib/validation";
+import { validateSignIn, hasErrors, safeRedirectPath, type FieldErrors } from "@/lib/validation";
 import { TextField, ErrorNotice } from "@/components/ui";
 import PasswordField from "@/components/PasswordField";
 
@@ -17,22 +17,15 @@ const ALLOWED_REDIRECT_PREFIXES = [
   "/settings",
 ];
 
-/** Only allow same-origin, known app paths to prevent open redirects. */
 function safeRedirect(target: string | null): string {
-  if (!target || !target.startsWith("/") || target.startsWith("//")) {
-    return "/dashboard";
-  }
-  return ALLOWED_REDIRECT_PREFIXES.some(
-    (prefix) => target === prefix || target.startsWith(`${prefix}/`),
-  )
-    ? target
-    : "/dashboard";
+  return safeRedirectPath(target, ALLOWED_REDIRECT_PREFIXES, "/dashboard");
 }
 
 export default function SignInForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = safeRedirect(searchParams.get("redirectTo"));
+  const linkError = searchParams.get("error");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -65,6 +58,7 @@ export default function SignInForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
+      {linkError ? <ErrorNotice>{linkError}</ErrorNotice> : null}
       {formError ? <ErrorNotice>{formError}</ErrorNotice> : null}
 
       <TextField

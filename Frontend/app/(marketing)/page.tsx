@@ -1,6 +1,13 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
-import { photoSrc } from "@/lib/assets";
+import LiveChart from "@/components/LiveChart";
+import MarketMarquee from "@/components/MarketMarquee";
+
+export const metadata = {
+  title: "TradeHub — Trade Crypto, Stocks & Forex",
+  description:
+    "A professional trading platform for crypto, stocks, and forex. Real-time markets, powerful tools, and a secure workspace in one place.",
+};
 
 export default function Home() {
   return (
@@ -8,39 +15,42 @@ export default function Home() {
       <main className="stage">
         <Navbar />
 
-        <div className="photo"><img alt="Young man with arms crossed" src={photoSrc} /></div>
+        <p className="eyebrow"><b>CRYPTO</b> <i>/</i> <i>STOCKS</i> <i>/</i> <b>FOREX</b></p>
+        <h1><span id="l1">Trade Smarter.</span><span id="l2">Every Market.</span></h1>
+        <p className="lead">One professional platform to trade crypto, stocks, and forex.<br />Real-time data, powerful tools, and secure execution —<br />everything you need to move with confidence.</p>
+        <Link className="btn start btnrow" href="/sign-up?redirectTo=/dashboard">Create Free Account <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16M14 6l6 6-6 6" /></svg></Link>
+        <a className="learn" href="/features">Explore Features</a>
 
-        <p className="eyebrow"><b>DISCIPLINE</b> <i>/</i> <i>STRATEGY</i> <i>/</i> <b>PROGRESS</b></p>
-        <h1><span id="l1">Build Better</span><span id="l2">Every Day</span></h1>
-        <p className="lead">The Process is a platform dedicated to helping you<br />develop your skills, stay consistent, and turn your goals<br />into real progress — step by step.</p>
-        <Link className="btn start btnrow" href="/sign-in?redirectTo=/dashboard">Start Your Journey <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16M14 6l6 6-6 6" /></svg></Link>
-        <a className="learn" href="#how-it-works">Learn More</a>
+        <div className="hero-photo">
+          <LiveChart />
+        </div>
 
-        <div className="feat f1"><svg viewBox="0 0 24 24"><path d="M2 20V14M6 20v-6M10 20v-9M14 20V9M18 20V6" /><path d="M3 11l5-4 4 3 8-7M15 3h5v5" /></svg><h3>Better Skills</h3><p>Learn & Improve</p></div>
+        <div className="feat f1"><svg viewBox="0 0 24 24"><path d="M3 3v18h18" /><path d="M7 16l4-6 4 3 5-8" /></svg><h3>Real-Time Data</h3><p>Live market prices</p></div>
         <div className="div d1" />
-        <div className="feat f2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5.5" /><circle cx="12" cy="12" r="2" /><path d="M12 12l7-7" /></svg><h3>Consistent Action</h3><p>Build Habits</p></div>
+        <div className="feat f2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg><h3>Fast Execution</h3><p>Trade without delay</p></div>
         <div className="div d2" />
-        <div className="feat f3"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></svg><h3>Real Progress</h3><p>Reach Your Goals</p></div>
+        <div className="feat f3"><svg viewBox="0 0 24 24"><path d="M12 2l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V5l7-3z" /><path d="M9 12l2 2 4-5" /></svg><h3>Secure Platform</h3><p>Your assets protected</p></div>
 
-        <div className="tag"><span /><h4>THE PROCESS</h4><p>More than just a journey.<br />It's a mindset.</p></div>
+        <div className="tag"><span /><h4>ALL-IN-ONE</h4><p>Crypto, stocks &amp; forex.<br />One trading platform.</p></div>
       </main>
+      <MarketMarquee />
 
-      <section className="section" id="how-it-works">
+      <section className="section" id="markets">
         <div className="head">
-          <p className="eyebrow"><b>HOW IT WORKS</b> <i>/</i> <i>THREE STEPS</i></p>
-          <h2>A simple system, repeated daily</h2>
+          <p className="eyebrow"><b>MARKETS</b> <i>/</i> <i>THREE ASSET CLASSES</i></p>
+          <h2>One platform. Every opportunity.</h2>
         </div>
         <div className="row">
-          <div className="step"><span>01</span><h3>Name the goal</h3><p>Write down what "better" means for you — specific, measurable, and yours.</p></div>
-          <div className="step"><span>02</span><h3>Build the system</h3><p>Design the smallest daily actions that move you there, then schedule them.</p></div>
-          <div className="step"><span>03</span><h3>Review and repeat</h3><p>Track weekly, adjust monthly, and let momentum do the heavy lifting.</p></div>
+          <div className="step"><span>01</span><h3>Crypto</h3><p>Buy and sell leading digital assets with real-time pricing and a seamless trading experience.</p></div>
+          <div className="step"><span>02</span><h3>Stocks</h3><p>Invest in top global companies and track performance with clear, actionable insights.</p></div>
+          <div className="step"><span>03</span><h3>Forex</h3><p>Trade major currency pairs and capture opportunities across global markets.</p></div>
         </div>
       </section>
 
       <section className="band">
-        <p className="eyebrow"><b>READY WHEN YOU ARE</b> <i>/</i> <i>DAY ONE</i></p>
-        <h2>Better every day starts now.</h2>
-        <a className="btn" href="/contact">Start Your Journey <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16M14 6l6 6-6 6" /></svg></a>
+        <p className="eyebrow"><b>READY WHEN YOU ARE</b> <i>/</i> <i>GET STARTED</i></p>
+        <h2>Your next trade starts here.</h2>
+        <Link className="btn" href="/sign-in?redirectTo=/dashboard">Create Free Account <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16M14 6l6 6-6 6" /></svg></Link>
       </section>
     </>
   );

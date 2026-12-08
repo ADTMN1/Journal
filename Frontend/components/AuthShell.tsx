@@ -22,9 +22,9 @@ export default function AuthShell({
           <Link
             href="/"
             className="tp-brand-logo"
-            aria-label="The Process — back to home"
+            aria-label="primealfatrade — back to home"
           >
-            <img alt="The Process" src={logoSrc} />
+            <img alt="primealfatrade" src={logoSrc} />
           </Link>
           <span className="tp-brand-tag">Discipline today. Freedom tomorrow.</span>
           <span className="tp-brand-sub">

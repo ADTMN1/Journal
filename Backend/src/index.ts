@@ -1,5 +1,6 @@
 import { config } from "./config";
 import { createApp } from "./app";
+import { closePool } from "./db/pool";
 
 /**
  * Server bootstrap. `npm run dev` uses tsx watch; `npm run build` + `npm start`
@@ -44,10 +45,15 @@ function main(): void {
     }, 10_000);
     watchdog.unref();
 
-    server.close((error) => {
+    server.close(async (error) => {
       if (error) {
         console.error("[backend] shutdown failed:", error.message);
         process.exit(1);
+      }
+      try {
+        await closePool();
+      } catch (closeError) {
+        console.error("[backend] pool close failed:", (closeError as Error).message);
       }
       process.exit(0);
     });

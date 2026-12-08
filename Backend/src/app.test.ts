@@ -40,6 +40,9 @@ describe("API server", () => {
     process.env.SUPABASE_JWT_SECRET = JWT_SECRET;
     process.env.SUPABASE_URL = "https://test-project.supabase.co";
     process.env.SUPABASE_SERVICE_ROLE_KEY = "";
+    // Ensure DATABASE_URL is unset so /ready reports "not_configured" and
+    // routes throw 503 instead of attempting a real connection.
+    delete process.env.DATABASE_URL;
     vi.resetModules();
     const mod = await import("./app.js");
     const authMod = await import("./middleware/auth.js");

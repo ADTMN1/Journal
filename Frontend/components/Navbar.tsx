@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logoSrc } from "@/lib/assets";
@@ -9,14 +9,12 @@ import { logoSrc } from "@/lib/assets";
 // navbar updates.
 const links = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Markets", href: "/markets" },
+  { label: "Features", href: "/features" },
 ];
 
-// Desktop x-offsets, matching the original design pixel-for-pixel.
-const lefts = ["53.3rem", "63rem", "72.7rem", "83.9rem", "92.6rem"];
+// Desktop x-offsets for the trading nav.
+const lefts = ["58rem", "67.4rem", "78.6rem"];
 
 const arrow = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -24,14 +22,38 @@ const arrow = (
   </svg>
 );
 
+type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
+
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [install, setInstall] = useState<InstallPrompt | null>(null);
+
+  useEffect(() => {
+    const onPrompt = (e: Event) => {
+      e.preventDefault();
+      setInstall(e as InstallPrompt);
+    };
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
+  }, []);
+
+  const onInstall = async () => {
+    if (install) {
+      await install.prompt();
+      await install.userChoice.catch(() => null);
+      setInstall(null);
+      setOpen(false);
+      return;
+    }
+    window.alert("To install, use your browser menu: “Install app” or “Add to Home Screen”.");
+    setOpen(false);
+  };
 
   return (
     <>
-      <Link className="logo" href="/" aria-label="The Process">
-        <img alt="The Process" src={logoSrc} />
+      <Link className="logo" href="/" aria-label="Home">
+        <img alt="primealfatrade" src={logoSrc} />
       </Link>
 
       <button
@@ -62,15 +84,27 @@ export default function Navbar() {
             </Link>
           );
         })}
+        <button type="button" className="btn nav-install" onClick={onInstall}>
+          Install App
+        </button>
       </nav>
 
-      <Link
-        className="btn cta"
-        href="/sign-in?redirectTo=/dashboard"
-        onClick={() => setOpen(false)}
-      >
-        Get Started {arrow}
-      </Link>
+      <div className={open ? "nav-actions open" : "nav-actions"}>
+        <Link
+          className="nav-login"
+          href="/sign-in?redirectTo=/dashboard"
+          onClick={() => setOpen(false)}
+        >
+          Log in
+        </Link>
+        <Link
+          className="btn cta"
+          href="/sign-up?redirectTo=/dashboard"
+          onClick={() => setOpen(false)}
+        >
+          Sign Up {arrow}
+        </Link>
+      </div>
     </>
   );
 }

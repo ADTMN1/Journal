@@ -10,12 +10,18 @@ export interface AppConfig {
   port: number;
   /** Supabase project URL (same value as the frontend's NEXT_PUBLIC_SUPABASE_URL). */
   supabaseUrl: string;
-  /** Service-role key — bypasses RLS, so routes scope by the verified user id. */
+  /** Service-role key — kept for legacy/config compatibility; DB uses DATABASE_URL. */
   serviceRoleKey: string;
   /** JWT secret used to verify Supabase access tokens. */
   jwtSecret: string;
-  /** Direct Postgres connection string, required only for `npm run migrate`. */
+  /** Direct Postgres connection string (Supabase Session Pooler in production). */
   databaseUrl: string;
+  /** Max connections in the app-side Postgres pool. */
+  dbPoolMax: number;
+  /** Idle client timeout (ms). */
+  dbIdleTimeoutMs: number;
+  /** Connection timeout (ms). */
+  dbConnectionTimeoutMs: number;
   /**
    * Allowed browser origin(s); `null` disables cross-origin browser access.
    * The Next.js frontend proxies `/api/*` server-side, so production does not
@@ -47,6 +53,13 @@ function readCorsOrigin(isProduction: boolean): string[] | null {
 const nodeEnv = process.env.NODE_ENV ?? "development";
 const isProduction = nodeEnv === "production";
 
+function readPositiveInt(name: string, fallback: number): number {
+  const raw = process.env[name];
+  if (!raw) return fallback;
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : fallback;
+}
+
 export const config: AppConfig = {
   port: Number(process.env.PORT ?? 4000),
   nodeEnv,
@@ -54,10 +67,18 @@ export const config: AppConfig = {
   serviceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ?? "",
   jwtSecret: process.env.SUPABASE_JWT_SECRET?.trim() ?? "",
   databaseUrl: process.env.DATABASE_URL?.trim() ?? "",
+  dbPoolMax: readPositiveInt("DB_POOL_MAX", 10),
+  dbIdleTimeoutMs: readPositiveInt("DB_IDLE_TIMEOUT_MS", 30_000),
+  dbConnectionTimeoutMs: readPositiveInt("DB_CONNECTION_TIMEOUT_MS", 10_000),
   corsOrigin: readCorsOrigin(isProduction),
 };
 
 /** True when the server can talk to Supabase for data operations. */
 export function isSupabaseConfigured(): boolean {
   return Boolean(config.supabaseUrl && config.serviceRoleKey);
+}
+
+/** True when direct Postgres (Session Pooler / DATABASE_URL) is configured. */
+export function isDatabaseConfigured(): boolean {
+  return Boolean(config.databaseUrl);
 }

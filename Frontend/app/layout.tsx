@@ -15,11 +15,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "The Process — Build Better Every Day",
-    template: "%s — The Process",
+    default: "TradeHub — Trade Crypto, Stocks & Forex",
+    template: "%s — TradeHub",
   },
   description:
-    "The Process is a platform dedicated to helping you develop your skills, stay consistent, and turn your goals into real progress — step by step.",
+    "Trade crypto, stocks, and forex on one professional platform with real-time data, powerful tools, and secure execution.",
 };
 
 export const viewport: Viewport = {

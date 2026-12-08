@@ -24,13 +24,13 @@ const PROTECTED_PREFIXES = [
   "/reset-password",
 ];
 
-const AUTH_PREFIXES = ["/sign-in", "/sign-up"];
+const AUTH_PREFIXES = ["/sign-in", "/sign-up", "/forgot-password"];
 
 export async function middleware(request: NextRequest) {
   const response = NextResponse.next({ request });
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
 
   const pathname = request.nextUrl.pathname;
   const isProtected = PROTECTED_PREFIXES.some(
@@ -43,6 +43,12 @@ export async function middleware(request: NextRequest) {
   // Without credentials there is no authentication layer. Allow rendering so
   // the app reports its unconfigured state instead of looping redirects.
   if (!url || !anonKey) {
+    return response;
+  }
+
+  try {
+    new URL(url);
+  } catch {
     return response;
   }
 
@@ -73,7 +79,9 @@ export async function middleware(request: NextRequest) {
   }
 
   if (user && isAuthPage) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    const redirect = NextResponse.redirect(new URL("/dashboard", request.url));
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+    return redirect;
   }
 
   return response;

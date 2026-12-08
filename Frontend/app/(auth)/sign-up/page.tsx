@@ -5,7 +5,7 @@ import SignUpForm from "./SignUpForm";
 
 export const metadata: Metadata = {
   title: "Create account",
-  description: "Create your The Process trading journal account.",
+  description: "Create your primealfatrade trading journal account.",
 };
 
 export default function SignUpPage() {

@@ -1,6 +1,6 @@
 import { Router, type Response } from "express";
 import { requireUserId, type AuthedRequest } from "../middleware/auth";
-import { requireAdmin } from "../db/supabase";
+import { requireDb } from "../db/pool";
 import { toTrade, type TradeRow } from "../db/mappers";
 import { periodSchema } from "../lib/schemas";
 import { asyncHandler, ok } from "../lib/http";
@@ -24,42 +24,43 @@ analyticsRouter.get(
     const userId = requireUserId(req);
     const period = periodSchema.parse(req.query.period);
 
-    const { data, error } = await requireAdmin()
-      .from("trades")
-      .select("*")
-      .eq("user_id", userId)
-      .order("opened_at", { ascending: true }); // chronological for stats
-    if (error) throw dbError(error, "analytics");
+    try {
+      const { rows } = await requireDb().query<TradeRow>(
+        `select * from public.trades where user_id = $1 order by opened_at asc`,
+        [userId],
+      );
+      const allTrades = rows.map(toTrade);
+      const filtered = filterByPeriod(allTrades, period);
+      const stats = aggregateStats(filtered);
+      const monthly = monthlyPnlSeries(allTrades, 6);
 
-    const allTrades = (data as TradeRow[]).map(toTrade);
-    const filtered = filterByPeriod(allTrades, period);
-    const stats = aggregateStats(filtered);
-    const monthly = monthlyPnlSeries(allTrades, 6);
+      const bySymbol = groupPerformance(filtered, (t) => t.symbol);
+      const bySession = groupPerformance(filtered, (t) => t.session ?? "Unknown");
+      const byStrategy = groupPerformance(filtered, (t) => t.strategy ?? "Not tagged");
 
-    const bySymbol = groupPerformance(filtered, (t) => t.symbol);
-    const bySession = groupPerformance(filtered, (t) => t.session ?? "Unknown");
-    const byStrategy = groupPerformance(filtered, (t) => t.strategy ?? "Not tagged");
+      const buyPnl = filtered
+        .filter((t) => t.side === "Buy")
+        .reduce((sum, t) => sum + t.pnl, 0);
+      const sellPnl = filtered
+        .filter((t) => t.side === "Sell")
+        .reduce((sum, t) => sum + t.pnl, 0);
 
-    const buyPnl = filtered
-      .filter((t) => t.side === "Buy")
-      .reduce((sum, t) => sum + t.pnl, 0);
-    const sellPnl = filtered
-      .filter((t) => t.side === "Sell")
-      .reduce((sum, t) => sum + t.pnl, 0);
+      const recentTrades = [...allTrades]
+        .sort((a, b) => b.openedAt.localeCompare(a.openedAt))
+        .slice(0, 5);
 
-    const recentTrades = [...allTrades]
-      .sort((a, b) => b.openedAt.localeCompare(a.openedAt))
-      .slice(0, 5);
-
-    ok(res, {
-      period,
-      stats,
-      monthly,
-      bySymbol,
-      bySession,
-      byStrategy,
-      buyVsSell: { buy: buyPnl, sell: sellPnl },
-      recentTrades,
-    });
+      ok(res, {
+        period,
+        stats,
+        monthly,
+        bySymbol,
+        bySession,
+        byStrategy,
+        buyVsSell: { buy: buyPnl, sell: sellPnl },
+        recentTrades,
+      });
+    } catch (error) {
+      throw dbError(error, "analytics");
+    }
   }),
 );

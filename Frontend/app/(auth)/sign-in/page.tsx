@@ -5,7 +5,7 @@ import SignInForm from "./SignInForm";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Sign in to The Process trading journal.",
+  description: "Sign in to primealfatrade trading journal.",
 };
 
 export default function SignInPage() {

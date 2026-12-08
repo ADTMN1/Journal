@@ -6,10 +6,8 @@ import { logoSrc } from "@/lib/assets";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Markets", href: "/markets" },
+  { label: "Features", href: "/features" },
 ];
 
 export default function Footer() {
@@ -27,11 +25,11 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__container">
         <div className="footer__brand">
-          <a className="footer__logo" href="/" aria-label="The Process">
-            <img alt="The Process" src={logoSrc} />
+          <a className="footer__logo" href="/" aria-label="Home">
+            <img alt="primealfatrade" src={logoSrc} />
           </a>
           <p className="footer__description">
-            Building better habits, one step at a time.
+            Trade crypto, stocks, and forex in one place.
           </p>
         </div>
 
@@ -55,7 +53,7 @@ export default function Footer() {
 
       <div className="footer__bottom">
         <p className="footer__copyright">
-          © {year} The Process. All rights reserved.
+          © {year} TradeHub. All rights reserved.
         </p>
       </div>
     </footer>

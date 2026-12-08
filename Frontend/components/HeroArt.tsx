@@ -1,12 +1,15 @@
 import { logoSrc } from "@/lib/assets";
+import LiveChart from "@/components/LiveChart";
 
-// Right-side hero composition for the inner pages — mirrors the home hero,
-// where the photo carries a large brand watermark. Server component; layout
-// comes entirely from globals.css (absolute on desktop, stacked card on mobile).
+// Right-side hero composition shared across marketing pages.
+// Server component shell; chart is a client component.
 export default function HeroArt({ label, big, sub }: { label: string; big: string; sub: string }) {
   return (
     <div className="art">
       <span className="art-ring" />
+      <div className="art-photo">
+        <LiveChart />
+      </div>
       <img className="art-mark" src={logoSrc} alt="" />
       <div className="art-card">
         <p className="art-label">{label}</p>

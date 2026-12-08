@@ -5,7 +5,7 @@ import ResetPasswordForm from "./ResetPasswordForm";
 
 export const metadata: Metadata = {
   title: "Set a new password",
-  description: "Choose a new password for your The Process account.",
+  description: "Choose a new password for your primealfatrade account.",
 };
 
 export default function ResetPasswordPage() {

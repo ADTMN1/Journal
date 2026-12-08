@@ -68,11 +68,21 @@ export async function signUp(input: {
   name: string;
   email: string;
   password: string;
+  redirectTo?: string;
 }): Promise<AuthResult> {
   const supabase = getSupabaseBrowser();
   if (!supabase) return { ok: false, error: NOT_CONFIGURED };
 
   try {
+    const allowed = ["/dashboard", "/trades", "/journal", "/analytics", "/goals", "/settings"];
+    const safeNext =
+      input.redirectTo &&
+      input.redirectTo.startsWith("/") &&
+      !input.redirectTo.startsWith("//") &&
+      !input.redirectTo.includes("\\") &&
+      allowed.some((p) => input.redirectTo === p || input.redirectTo!.startsWith(`${p}/`))
+        ? input.redirectTo
+        : "/dashboard";
     const { data, error } = await supabase.auth.signUp({
       email: input.email.trim(),
       password: input.password,
@@ -80,7 +90,7 @@ export async function signUp(input: {
         data: { full_name: input.name.trim() },
         emailRedirectTo:
           typeof window !== "undefined"
-            ? `${window.location.origin}/sign-in`
+            ? `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeNext)}`
             : undefined,
       },
     });
@@ -133,7 +143,7 @@ export async function requestPasswordReset(email: string): Promise<AuthResult> {
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
       redirectTo:
         typeof window !== "undefined"
-          ? `${window.location.origin}/reset-password`
+          ? `${window.location.origin}/auth/callback?next=${encodeURIComponent("/reset-password")}`
           : undefined,
     });
     if (error) return { ok: false, error: error.message };

@@ -4,7 +4,7 @@ import ForgotPasswordForm from "./ForgotPasswordForm";
 
 export const metadata: Metadata = {
   title: "Forgot password",
-  description: "Recover access to your The Process trading journal account.",
+  description: "Recover access to your primealfatrade trading journal account.",
 };
 
 export default function ForgotPasswordPage() {

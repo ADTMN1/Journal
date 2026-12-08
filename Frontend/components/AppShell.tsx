@@ -41,52 +41,34 @@ const NAV_ITEMS: NavItem[] = [
     ),
   },
   {
-    href: "/trades",
-    label: "Trades",
+    href: "/futures",
+    label: "Futures",
     icon: icon(
       <>
-        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+        <line x1="3" y1="12" x2="21" y2="12" />
       </>,
     ),
   },
   {
-    href: "/journal",
-    label: "Journal",
+    href: "/markets",
+    label: "Markets",
     icon: icon(
       <>
-        <path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z" />
-        <path d="M5 8h13M9 12h7M9 16h7" />
+        <circle cx="12" cy="5" r="1" />
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="12" cy="19" r="1" />
+        <line x1="12" y1="5" x2="12" y2="19" />
       </>,
     ),
   },
   {
-    href: "/analytics",
-    label: "Analytics",
+    href: "/transactions",
+    label: "Transactions",
     icon: icon(
       <>
-        <path d="M3 3v18h18" />
-        <path d="M7 14l4-5 3 3 5-7" />
-      </>,
-    ),
-  },
-  {
-    href: "/goals",
-    label: "Goals",
-    icon: icon(
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 3v3M12 18v3" />
-      </>,
-    ),
-  },
-  {
-    href: "/settings",
-    label: "Settings",
-    icon: icon(
-      <>
-        <circle cx="12" cy="12" r="3" />
-        <path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 8 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 4 14a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 5.2 7.6l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 4.6V4a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.6 1.6 0 0 0 21 10h.1a2 2 0 1 1 0 4H21a1.6 1.6 0 0 0-1.6 1z" />
+        <polyline points="4 10 10 10 10 4 16 4 16 10 20 10" />
+        <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8" />
       </>,
     ),
   },
@@ -143,7 +125,7 @@ export default function AppShell({
         aria-label="Primary"
       >
         <div className="tp-sidebar__brand">
-          <div className="tp-sidebar__name">THE PROCESS</div>
+          <div className="tp-sidebar__name">PRIMEALFATRADE</div>
           <p className="tp-sidebar__tag">More than a journey. A mindset.</p>
         </div>
         <nav>

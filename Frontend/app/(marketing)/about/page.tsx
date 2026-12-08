@@ -2,9 +2,9 @@ import Navbar from "@/components/Navbar";
 import HeroArt from "@/components/HeroArt";
 
 export const metadata = {
-  title: "About — The Process",
+  title: "About — primealfatrade",
   description:
-    "The Process is more than a platform — it's a mindset. Learn who we are and why we build discipline, strategy and progress into everything we do.",
+    "primealfatrade is more than a platform — it's a mindset. Learn who we are and why we build discipline, strategy and progress into everything we do.",
 };
 
 const arrow = (
@@ -22,7 +22,7 @@ export default function AboutPage() {
         <p className="eyebrow"><b>ABOUT</b> <i>/</i> <i>OUR STORY</i></p>
         <h1><span>Who We Are</span></h1>
         <p className="lead">
-          We started The Process because talent is common —<br />
+          We started primealfatrade because talent is common —<br />
           consistency is not. We build the systems, habits and<br />
           feedback loops that turn ordinary days into real progress.
         </p>
@@ -32,7 +32,7 @@ export default function AboutPage() {
         <HeroArt
           label="Our community"
           big="12K+"
-          sub="members building better habits with The Process, one day at a time."
+          sub="members building better habits with primealfatrade, one day at a time."
         />
       </main>
 
@@ -63,7 +63,7 @@ export default function AboutPage() {
       </section>
 
       <section className="band">
-        <p className="eyebrow"><b>JOIN US</b> <i>/</i> <i>THE PROCESS</i></p>
+        <p className="eyebrow"><b>JOIN US</b> <i>/</i> <i>PRIMEALFATRADE</i></p>
         <h2>Your best self is built, not found.</h2>
         <a className="btn" href="/contact">Get Started {arrow}</a>
       </section>

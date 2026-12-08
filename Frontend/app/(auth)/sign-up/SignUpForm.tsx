@@ -7,6 +7,7 @@ import { signUp } from "@/lib/auth";
 import {
   validateSignUp,
   hasErrors,
+  safeRedirectPath,
   type FieldErrors,
 } from "@/lib/validation";
 import { TextField, ErrorNotice, Notice } from "@/components/ui";
@@ -22,14 +23,7 @@ const ALLOWED_REDIRECT_PREFIXES = [
 ];
 
 function safeRedirect(target: string | null): string {
-  if (!target || !target.startsWith("/") || target.startsWith("//")) {
-    return "/dashboard";
-  }
-  return ALLOWED_REDIRECT_PREFIXES.some(
-    (prefix) => target === prefix || target.startsWith(`${prefix}/`),
-  )
-    ? target
-    : "/dashboard";
+  return safeRedirectPath(target, ALLOWED_REDIRECT_PREFIXES, "/dashboard");
 }
 
 type Fields = "name" | "email" | "password" | "confirmPassword";
@@ -63,7 +57,7 @@ export default function SignUpForm() {
     if (hasErrors(nextErrors)) return;
 
     setSubmitting(true);
-    const result = await signUp({ name, email, password });
+    const result = await signUp({ name, email, password, redirectTo });
     if (!result.ok) {
       setFormError(result.error ?? "Unable to create your account.");
       setSubmitting(false);

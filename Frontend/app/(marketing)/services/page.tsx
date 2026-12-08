@@ -2,9 +2,9 @@ import Navbar from "@/components/Navbar";
 import HeroArt from "@/components/HeroArt";
 
 export const metadata = {
-  title: "Services — The Process",
+  title: "Services — primealfatrade",
   description:
-    "Coaching, skill programs and habit systems from The Process — everything you need to build consistency and turn goals into real progress.",
+    "Coaching, skill programs and habit systems from primealfatrade — everything you need to build consistency and turn goals into real progress.",
 };
 
 const arrow = (
@@ -24,7 +24,7 @@ export default function ServicesPage() {
         <p className="lead">
           Skill programs, habit systems and one-on-one coaching —<br />
           structured around your goals so every week moves the<br />
-          needle. Pick a track and let the process do the rest.
+          needle. Pick a track and let primealfatrade do the rest.
         </p>
         <a className="btn start btnrow" href="/contact">Start Your Journey {arrow}</a>
         <a className="learn" href="/about">About Us</a>

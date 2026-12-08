@@ -1,15 +1,16 @@
 import { HttpError } from "./http";
 
 /**
- * Translates a PostgREST/Postgres error into a safe HTTP error.
+ * Translates a Postgres error into a safe HTTP error.
  *
  * The raw driver message can contain table names, column names and constraint
  * definitions, so it is logged server-side (for operators) and never sent to
  * the client. Known constraint violations are mapped to the correct 4xx status
- * instead of being reported as a generic 500.
+ * instead of being reported as a generic 500. HttpError instances (e.g. 503
+ * when the database is unconfigured) are passed through unchanged.
  */
 
-interface PostgrestLikeError {
+interface PostgresLikeError {
   code?: unknown;
   message?: unknown;
   details?: unknown;
@@ -29,7 +30,10 @@ const SAFE_ERRORS: Record<string, { status: number; message: string }> = {
 };
 
 export function dbError(error: unknown, operation: string): HttpError {
-  const err = (error ?? {}) as PostgrestLikeError;
+  // Pass through HttpErrors unchanged (e.g. 503 when DB is unconfigured).
+  if (error instanceof HttpError) return error;
+
+  const err = (error ?? {}) as PostgresLikeError;
   const code = typeof err.code === "string" ? err.code : undefined;
   const rawMessage = typeof err.message === "string" ? err.message : undefined;
 

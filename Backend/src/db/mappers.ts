@@ -1,9 +1,9 @@
 /**
  * Database row <-> domain mappers.
  *
- * Postgres (via PostgREST) returns snake_case columns and numbers-as-strings
- * for `numeric`; these helpers normalize both into the JSON contracts the
- * frontend consumes.
+ * Postgres returns snake_case columns and numbers-as-strings for `numeric`;
+ * timestamps may be Date objects. These helpers normalize both into the JSON
+ * contracts the frontend consumes.
  */
 
 import type {

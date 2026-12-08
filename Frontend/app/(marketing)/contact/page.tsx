@@ -2,9 +2,9 @@ import Navbar from "@/components/Navbar";
 import HeroArt from "@/components/HeroArt";
 
 export const metadata = {
-  title: "Contact — The Process",
+  title: "Contact — primealfatrade",
   description:
-    "Questions about coaching or programs? Reach out to The Process — we typically reply within one business day.",
+    "Questions about coaching or programs? Reach out to primealfatrade — we typically reply within one business day.",
 };
 
 const arrow = (

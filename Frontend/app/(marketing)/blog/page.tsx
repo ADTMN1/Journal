@@ -2,9 +2,9 @@ import Navbar from "@/components/Navbar";
 import HeroArt from "@/components/HeroArt";
 
 export const metadata = {
-  title: "Blog — The Process",
+  title: "Blog — primealfatrade",
   description:
-    "Ideas, tactics and stories about discipline, strategy and progress — writing from The Process to help you build better every day.",
+    "Ideas, tactics and stories about discipline, strategy and progress — writing from primealfatrade to help you build better every day.",
 };
 
 const arrow = (
